@@ -1,0 +1,7 @@
+54b5f74 Implementasikan antrean pesanan FIFO dengan linked list
+09122fd Bangun adjacency list dua arah dan pencarian rute BFS
+655aac1 Hubungkan menu console dengan pengambilan dan pengantaran item
+d4e0cb4 Tambahkan dasbor peta dan misi dua pengiriman
+8abb075 Tambahkan arena desktop raylib dan satukan logika perjalanan
+d0dc2c0 Tampilkan penelusuran BFS per langkah dan posisi antrean pesanan
+53236da Ambil REAR dari pointer antrean dan uji perubahan ujung FIFO
