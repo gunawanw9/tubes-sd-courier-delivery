@@ -25,8 +25,13 @@ public:
             sambung(jalur[i].b, jalur[i].a, i);
         }
     }
+    template<class Aksi>
+    void telusuriTetangga(int u, Aksi aksi) const {
+        for (int i = awal[u]; i != -1; i = daftar[i].berikut)
+            aksi(daftar[i].tujuan, jalur[daftar[i].jalurId].buka);
+    }
     struct Tahap {
-        int aktif, tujuan, isi[lokasi], jumlah;
+        int aktif, tujuan, isi[lokasi], jumlah, parent[lokasi];
     };
     struct Jejak {
         // Setiap ruas mencatat keadaan awal dan paling banyak satu ekspansi per lokasi.
@@ -40,8 +45,9 @@ public:
         parent[asal] = asal;
         antre[tulis++] = asal;
         auto catat = [&](int aktif) {
-            if (!jejak) return;
+            if (!jejak || jejak->jumlah >= 2*(lokasi+1)) return;
             auto& t = jejak->tahap[jejak->jumlah++];
+            for (int i=0;i<lokasi;++i) t.parent[i]=parent[i];
             t.aktif = aktif;
             t.tujuan = tujuan;
             t.jumlah = tulis-baca;
