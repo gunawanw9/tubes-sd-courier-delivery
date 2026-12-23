@@ -32,7 +32,33 @@ Pilih 3 pada layar awal. Tekan Enter untuk setiap langkah, a untuk menampilkan s
 
 Menu 1 tetap bisa dipakai untuk menambah pesanan sendiri. Queue pesanan berisi node pesanan dan bertahan selama sesi. Queue BFS berisi indeks lokasi dan dimulai dari awal pada tiap ruas. Visited adalah himpunan lokasi dengan parent terisi, ditampilkan menurut indeks lokasi. Urutan Queue BFS dibaca dari kiri ke kanan. Rute terpendek dihitung dari parent, bukan dari seluruh isi antrean.
 
-edukasi.hpp menayangkan data dari Antrean dan Peta::Jejak. Jejak mencatat keadaan awal dan hasil tiap ekspansi. BFS inti memakai waktu O(V+E) dan ruang bantu O(V). Penyalinan dan penayangan seluruh snapshot dapat menambah waktu dan ruang O(V²). Menampilkan Q pesanan membutuhkan O(Q). COMMIT_LOG.txt adalah riwayat sebelum revisi mode edukasi.
+edukasi.hpp menayangkan data dari Antrean dan Peta::Jejak. Jejak mencatat keadaan awal dan hasil tiap ekspansi. BFS inti memakai waktu O(V+E) dan ruang bantu O(V). Penyalinan dan penayangan seluruh snapshot dapat menambah waktu dan ruang O(V²). Menampilkan Q pesanan membutuhkan O(Q).
 
 ## Pengujian ulang
 Jalankan `bash tests/uji.sh` dari folder proyek dengan compiler C++17. Di macOS bisa memakai `CXX=clang++ bash tests/uji.sh`. Uji graf membandingkan BFS dengan Floyd-Warshall pada 32 konfigurasi jalan × 16 pasangan asal dan tujuan. Uji menu mencakup mode 1–3. Untuk mengulang transkrip otomatis setelah kompilasi, jalankan `./courier < tests/demo.txt`.
+
+## Riwayat pengembangan
+
+[COMMIT_LOG.txt](COMMIT_LOG.txt) memisahkan riwayat GitHub sebelum
+Rev0.12 dari arsip catatan pengembangan terdahulu.
+
+- [5b29ea2](https://github.com/gunawanw9/tubes-sd-courier-delivery/commit/5b29ea21c9a1fa087fd03214f3b6874c340f4959) memuat simulasi console, antrean FIFO dan pencarian rute BFS.
+- [d8e7517](https://github.com/gunawanw9/tubes-sd-courier-delivery/commit/d8e7517595fa53b252ed293d3154bdcc9946bcdd) menambahkan Mode Edukasi dan pengujian 512 kasus graf.
+- Rev0.12 memperbarui dokumentasi. Lihat [riwayat main](https://github.com/gunawanw9/tubes-sd-courier-delivery/commits/main/) untuk daftar commit terbaru.
+
+## Struktur data dan operasi
+
+| Struktur data | Implementasi | Operasi |
+|---|---|---|
+| Queue pesanan | Singly linked list dengan FRONT dan REAR | ENQUEUE, PEEK dan DEQUEUE O(1), traversal O(Q) |
+| Graph | Adjacency list dua arah | BFS O(V + E) |
+| Queue BFS | Array indeks lokasi | Memeriksa lokasi secara FIFO |
+| Parent | Array integer | Menandai kunjungan dan merekonstruksi rute dalam O(V) |
+
+Q adalah jumlah pesanan, V jumlah lokasi dan E jumlah jalur.
+Kurir hanya mengeluarkan pesanan setelah rute pengambilan dan
+pengantaran tersedia. Pengujian mencakup kegagalan pada kedua
+ruas, antrean kosong dan penambahan pesanan setelah antrean kosong.
+
+Simulasi menggunakan satu kurir, empat lokasi dan lima jalur dengan
+biaya yang sama. Posisi hero tetap selama pengiriman.

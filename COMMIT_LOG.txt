@@ -1,3 +1,16 @@
+Courier Delivery Arena | Gunawan Wibisono | 103042500037 | IF-49-PJJ-01
+
+Riwayat GitHub hingga sebelum revisi dokumentasi Rev0.12
+5b29ea2 | 2026-11-29 | Courier Delivery Arena edisi console untuk Tugas Besar Struktur Data
+d8e7517 | 2026-12-15 | Tambahkan Mode Edukasi Queue dan Graph secara step-by-step
+
+Riwayat lengkap termasuk commit dokumentasi tersedia di
+https://github.com/gunawanw9/tubes-sd-courier-delivery/commits/main/
+
+Arsip catatan pengembangan terdahulu
+Hash di bawah berasal dari berkas lama dan belum terverifikasi di main.
+Catatan raylib berada di luar cakupan edisi console.
+
 54b5f74 Implementasikan antrean pesanan FIFO dengan linked list
 09122fd Bangun adjacency list dua arah dan pencarian rute BFS
 655aac1 Hubungkan menu console dengan pengambilan dan pengantaran item
